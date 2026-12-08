@@ -3,14 +3,14 @@ import java.util.*;
 
 /*
  * Determine if a string has all unique characters
- * DO NOT USE ADDITIONAL DATA STRUCTURES (SPACE COMPLEXITY -> O(1))
+ * (OPTIONAL) DO NOT USE ADDITIONAL DATA STRUCTURES (SPACE COMPLEXITY -> O(1))
  */
 
 class Solution {
 
   public static boolean isUnique(String str) {
     
-    // brute force approach (O(n^2) time)
+    // brute force approach; TC = O(n^2)
     /*
     for (int i = 0; i < str.length(); i++) {
       for (int j = i + 1; j < str.length(); j++) {
@@ -22,6 +22,22 @@ class Solution {
     return true;
     */ 
     
+
+    //  sorting : better approach, but SC is not O(n); TC = O(nlogn)
+    /*
+    char[] letters = str.toCharArray();
+
+    Arrays.sort(letters);
+
+    for (int i = 1; i < letters.length; i++) {
+      if (letters[i - 1] == letters[i])
+        return false;
+    }
+
+    return true;
+    */ 
+    
+    // 
   }
 
 
